@@ -8,13 +8,13 @@ project:
     framework: SDK + CLI
     test_framework: pytest
   core_features:
-    - F1: 技能注册与路径发现
-    - F2: 类型检查与适配建议
-    - F3: 多约束求解
-    - F4: 双向推理
-    - F5: 一致性验证
-    - F6: 不完整信息推理
-    - F7: 领域 Schema 注册
+  - F1: 技能注册与路径发现
+  - F2: 类型检查与适配建议
+  - F3: 多约束求解
+  - F4: 双向推理
+  - F5: 一致性验证
+  - F6: 不完整信息推理
+  - F7: 领域 Schema 注册
 philosophy:
   vibe_development:
     enabled: true
@@ -454,9 +454,13 @@ symbology:
     meaning: 低优先级
 domain_extensions: null
 lifecycle:
-  current_stage: demo
+  current_stage: production
   stage_history:
   - stage: demo
+    started_at: '2026-01-22'
+    milestones_completed: []
+    ended_at: '2026-01-22'
+  - stage: production
     started_at: '2026-01-22'
     milestones_completed: []
   stages:
