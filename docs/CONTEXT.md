@@ -36,13 +36,14 @@
 | **M5** | 工具链：CLI、可视化 |
 | **M6** | 文档与示例 |
 
-## 下一步 (M2 进行中)
+## 下一步 (M2 完成, 准备验收)
 - [x] 定义约束系统 (core/constraint.py)
 - [x] 实现约束求解器 (engine/constraint_solver.py)
 - [x] 实现可逆技能 (core/reversible.py)
 - [x] 实现反向推理器 (engine/backward.py)
-- [ ] CLI 集成约束求解命令
-- [ ] Schema 支持约束配置
+- [x] CLI 集成约束求解命令 (find-path --require-type/--exclude-type/--max-steps)
+- [x] CLI 添加反向推理命令 (infer)
+- [x] Schema 支持约束配置 (ConstraintSchema, CostSchema, ReversibleSchema)
 
 ## 待决策事项
 - [ ] 适配器接口设计
