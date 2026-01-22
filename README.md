@@ -138,6 +138,39 @@ pytest --cov=catskill --cov-report=term-missing
 
 - Python >= 3.10
 - [uv](https://github.com/astral-sh/uv) (recommended) or pip
+- Git >= 2.0
+
+### Environment Setup
+
+#### Git Configuration
+
+```bash
+# Set local git user email
+git config --local user.email "ocarina1024@gmail.com"
+git config --local user.name "ocarina1024"
+```
+
+#### Environment Variables
+
+For GitHub API access and other integrations, set the following environment variable:
+
+**Windows (PowerShell):**
+```powershell
+# Set for current session
+$env:GITHUB_TOKEN="your_github_token_here"
+
+# Set permanently for user
+[System.Environment]::SetEnvironmentVariable('GITHUB_TOKEN', 'your_github_token_here', 'User')
+```
+
+**Linux/macOS:**
+```bash
+# Set for current session
+export GITHUB_TOKEN="your_github_token_here"
+
+# Set permanently (add to ~/.bashrc or ~/.zshrc)
+echo 'export GITHUB_TOKEN="your_github_token_here"' >> ~/.bashrc
+```
 
 ### Setup
 
@@ -159,6 +192,25 @@ uvx pytest
 - Use type hints throughout
 - Format with `ruff`
 - Type check with `mypy`
+
+### Development Workflow
+
+```bash
+# Format code
+uvx ruff format .
+
+# Lint code
+uvx ruff check .
+
+# Type check
+uvx mypy src/
+
+# Run tests with coverage
+uvx pytest --cov=catskill --cov-report=term-missing
+
+# Build package
+uvx nox -s build
+```
 
 ## 📝 License
 

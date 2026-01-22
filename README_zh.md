@@ -138,6 +138,39 @@ pytest --cov=catskill --cov-report=term-missing
 
 - Python >= 3.10
 - [uv](https://github.com/astral-sh/uv) (推荐) 或 pip
+- Git >= 2.0
+
+### 环境配置
+
+#### Git 配置
+
+```bash
+# 设置本地 git 用户邮箱
+git config --local user.email "ocarina1024@gmail.com"
+git config --local user.name "ocarina1024"
+```
+
+#### 环境变量
+
+为了访问 GitHub API 和其他集成，需要设置以下环境变量：
+
+**Windows (PowerShell):**
+```powershell
+# 设置当前会话
+$env:GITHUB_TOKEN="your_github_token_here"
+
+# 永久设置（用户级别）
+[System.Environment]::SetEnvironmentVariable('GITHUB_TOKEN', 'your_github_token_here', 'User')
+```
+
+**Linux/macOS:**
+```bash
+# 设置当前会话
+export GITHUB_TOKEN="your_github_token_here"
+
+# 永久设置（添加到 ~/.bashrc 或 ~/.zshrc）
+echo 'export GITHUB_TOKEN="your_github_token_here"' >> ~/.bashrc
+```
 
 ### 设置
 
@@ -159,6 +192,25 @@ uvx pytest
 - 全面使用类型提示
 - 使用 `ruff` 格式化
 - 使用 `mypy` 进行类型检查
+
+### 开发工作流
+
+```bash
+# 格式化代码
+uvx ruff format .
+
+# 代码检查
+uvx ruff check .
+
+# 类型检查
+uvx mypy src/
+
+# 运行测试（带覆盖率）
+uvx pytest --cov=catskill --cov-report=term-missing
+
+# 构建包
+uvx nox -s build
+```
 
 ## 📝 许可证
 
