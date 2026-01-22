@@ -19,6 +19,13 @@
 - **cli/main.py**: Typer CLI 框架
 - **adapters/base.py**: SkillAdapter 适配器基类
 - 测试用例 (24 tests, 75% coverage)
+- **schema/models.py**: Pydantic 数据模型 (TypeSchema, SkillSchema, DomainSchema)
+- **schema/loader.py**: YAML/JSON 配置文件加载器
+- **CLI validate**: 配置文件验证命令
+- **CLI graph**: 技能图可视化 (text/mermaid/dot)
+- **CLI find-path**: 路径查找命令 (最短路径/所有路径)
+- **examples/weather.yaml**: 天气查询示例配置
+- Schema 测试用例 (11 tests)
 
 ### Dependencies
 - returns>=0.22.0 (函数式编程)
@@ -26,5 +33,6 @@
 - typer>=0.9.0 (CLI)
 - rich>=13.0 (终端美化)
 - pydantic>=2.0 (数据验证)
+- pyyaml>=6.0 (YAML 解析)
 
 ---

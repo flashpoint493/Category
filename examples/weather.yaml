@@ -1,0 +1,78 @@
+# 天气查询示例 - CatSkill 配置文件
+# 展示如何定义类型和技能
+
+domains:
+  - name: weather
+    version: "1.0"
+    description: "天气查询领域"
+    
+    types:
+      - name: Location
+        description: "地理位置"
+        attributes:
+          city: string
+          country: string
+      
+      - name: Coordinates
+        description: "经纬度坐标"
+        attributes:
+          latitude: float
+          longitude: float
+      
+      - name: Weather
+        description: "天气信息"
+        attributes:
+          temperature: float
+          humidity: float
+          condition: string
+      
+      - name: Forecast
+        description: "天气预报"
+        attributes:
+          days: int
+          predictions: list
+      
+      - name: WeatherAlert
+        description: "天气预警"
+        attributes:
+          level: string
+          message: string
+    
+    skills:
+      - name: geocode
+        description: "将地点名称转换为坐标"
+        input: Location
+        output: Coordinates
+        types: [transform]
+        source: custom_api
+      
+      - name: get_weather
+        description: "获取当前天气"
+        input: Coordinates
+        output: Weather
+        types: [query]
+        source: custom_api
+      
+      - name: get_forecast
+        description: "获取天气预报"
+        input: Coordinates
+        output: Forecast
+        types: [query]
+        source: custom_api
+      
+      - name: check_alerts
+        description: "检查天气预警"
+        input: Weather
+        output: WeatherAlert
+        types: [query, validate]
+        source: local
+      
+      - name: location_weather
+        description: "直接从地点获取天气"
+        input: Location
+        output: Weather
+        types: [query]
+        source: mcp
+        metadata:
+          server: weather-mcp
+          tool: get_weather_by_location

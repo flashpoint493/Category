@@ -122,6 +122,14 @@ class SkillRegistry:
         """底层范畴结构"""
         return self._category
     
+    def get_all_skills(self) -> list[Skill]:
+        """获取所有技能（供 CLI 使用）"""
+        return list(self._skills.values())
+    
+    def get_type_by_name(self, name: str) -> Object | None:
+        """按名称获取类型"""
+        return self._types.get(name)
+    
     def __iter__(self) -> Iterator[Skill]:
         return iter(self._skills.values())
     

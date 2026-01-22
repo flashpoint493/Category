@@ -115,6 +115,83 @@
 - **预期**: 显示帮助信息，包含所有子命令
 - **状态**: 🟢 PASS
 
+### TC-CLI-003: catskill validate
+- **关联**: M1-CLI
+- **前置**: catskill 已安装，examples/weather.yaml 存在
+- **步骤**:
+  1. 运行 `catskill validate examples/weather.yaml`
+- **预期**: 输出 "OK 配置文件格式正确"，显示域、类型、技能数量
+- **状态**: 🟢 PASS
+
+### TC-CLI-004: catskill find-path
+- **关联**: M1-CLI
+- **前置**: catskill 已安装，examples/weather.yaml 存在
+- **步骤**:
+  1. 运行 `catskill find-path Location Weather -c examples/weather.yaml`
+- **预期**: 显示最短路径表格
+- **状态**: 🟢 PASS
+
+### TC-CLI-005: catskill find-path --all
+- **关联**: M1-CLI
+- **前置**: catskill 已安装，examples/weather.yaml 存在
+- **步骤**:
+  1. 运行 `catskill find-path Location Weather -c examples/weather.yaml --all`
+- **预期**: 显示所有路径列表
+- **状态**: 🟢 PASS
+
+### TC-CLI-006: catskill graph
+- **关联**: M1-CLI
+- **前置**: catskill 已安装，examples/weather.yaml 存在
+- **步骤**:
+  1. 运行 `catskill graph -c examples/weather.yaml`
+- **预期**: 显示技能图表格
+- **状态**: 🟢 PASS
+
+---
+
+## M1 Schema 测试用例
+
+### TC-SCHEMA-001: TypeSchema 创建
+- **关联**: M1-Schema
+- **前置**: catskill 已安装
+- **步骤**:
+  1. 创建 TypeSchema(name="Location")
+- **预期**: 成功创建，name 属性正确
+- **状态**: 🟢 PASS
+
+### TC-SCHEMA-002: TypeSchema 名称验证
+- **关联**: M1-Schema
+- **前置**: catskill 已安装
+- **步骤**:
+  1. 创建 TypeSchema(name="location")（小写）
+- **预期**: 抛出 ValueError，提示必须大写开头
+- **状态**: 🟢 PASS
+
+### TC-SCHEMA-003: 加载 YAML 配置
+- **关联**: M1-Schema
+- **前置**: catskill 已安装
+- **步骤**:
+  1. 调用 loader.load_string(yaml_content)
+- **预期**: 返回 Success[ConfigSchema]
+- **状态**: 🟢 PASS
+
+### TC-SCHEMA-004: 构建 Registry
+- **关联**: M1-Schema
+- **前置**: catskill 已安装
+- **步骤**:
+  1. 加载配置
+  2. 调用 loader.build_registry(config)
+- **预期**: 返回 Success[SkillRegistry]，包含正确的技能和类型
+- **状态**: 🟢 PASS
+
+### TC-SCHEMA-005: 加载示例文件
+- **关联**: M1-Schema
+- **前置**: examples/weather.yaml 存在
+- **步骤**:
+  1. 调用 load_config("examples/weather.yaml")
+- **预期**: 返回 Success[SkillRegistry]
+- **状态**: 🟢 PASS
+
 ---
 
 ## 测试统计
@@ -124,8 +201,9 @@
 | CORE | 4 | 0 | 0 | 0 | 4 |
 | SKILL | 2 | 0 | 0 | 0 | 2 |
 | ENGINE | 4 | 0 | 0 | 0 | 4 |
-| CLI | 2 | 0 | 0 | 0 | 2 |
-| **总计** | **12** | **0** | **0** | **0** | **12** |
+| CLI | 6 | 0 | 0 | 0 | 6 |
+| SCHEMA | 5 | 0 | 0 | 0 | 5 |
+| **总计** | **21** | **0** | **0** | **0** | **21** |
 
 ---
 *最后更新: 2026-01-22*

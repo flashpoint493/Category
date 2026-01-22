@@ -23,7 +23,7 @@
 | `returns` | 函数式编程 | ✅ 已集成 |
 | `networkx` | 图算法 | ✅ 已集成 |
 | `typer` + `rich` | CLI | ✅ 已集成 |
-| `pydantic` | Schema | 待集成 |
+| `pydantic` | Schema | ✅ 已集成 |
 | `mypy` | 类型检查 | ✅ 已配置 |
 
 ## 里程碑规划
@@ -37,13 +37,12 @@
 | **M6** | 文档与示例 |
 
 ## 下一步
-- [ ] 集成 Pydantic 实现 Schema 加载
-- [ ] 完善 CLI 的 find-path 命令
-- [ ] 添加 YAML 配置文件支持
 - [ ] 实现适配器（MCP/OpenAI）
+- [ ] 添加约束系统（M2）
+- [ ] 实现双向推理（伴随函子）
 
 ## 待决策事项
-- [ ] Schema 文件格式细节设计
+- [ ] 适配器接口设计
 
 ## 已完成事项
 - [x] 项目初始化
@@ -57,6 +56,10 @@
 - [x] 实现引擎模块 (engine/registry.py, engine/pathfinder.py)
 - [x] 实现 CLI 框架 (cli/main.py)
 - [x] 编写测试用例 (24 tests, 75% coverage)
+- [x] 集成 Pydantic Schema 加载 (schema/models.py, schema/loader.py)
+- [x] 完善 CLI 命令 (validate, graph, find-path)
+- [x] 创建示例配置 (examples/weather.yaml)
+- [x] Schema 模块测试 (11 tests)
 
 ---
 *最后更新: 2026-01-22*
