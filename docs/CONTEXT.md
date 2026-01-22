@@ -13,9 +13,10 @@
 | 新领域需要重新开发 | 声明式 Schema 接入 |
 
 ## 当前状态
-- **阶段**: M1 - 核心引擎
-- **生命周期**: Demo (原型验证)
-- **进度**: 基础结构已建立，核心模块已实现
+- **阶段**: M2 完成，准备 M3
+- **生命周期**: Production (量产)
+- **版本**: v0.1.0
+- **测试**: 54 tests passed, 65% coverage
 
 ## 技术栈 (DECISION-001 已确认)
 | 库 | 用途 | 状态 |
@@ -36,14 +37,10 @@
 | **M5** | 工具链：CLI、可视化 |
 | **M6** | 文档与示例 |
 
-## 下一步 (M2 完成, 准备验收)
-- [x] 定义约束系统 (core/constraint.py)
-- [x] 实现约束求解器 (engine/constraint_solver.py)
-- [x] 实现可逆技能 (core/reversible.py)
-- [x] 实现反向推理器 (engine/backward.py)
-- [x] CLI 集成约束求解命令 (find-path --require-type/--exclude-type/--max-steps)
-- [x] CLI 添加反向推理命令 (infer)
-- [x] Schema 支持约束配置 (ConstraintSchema, CostSchema, ReversibleSchema)
+## 下一步 (M3 验证能力)
+- [ ] 路径等价验证
+- [ ] 不完整信息推理
+- [ ] 一致性检查
 
 ## 待决策事项
 - [ ] 适配器接口设计
@@ -71,6 +68,12 @@
 - [x] 可逆技能 (core/reversible.py)
 - [x] 反向推理器 (engine/backward.py)
 - [x] M2 测试用例 (19 tests, 总计 54 tests)
+- [x] **M2 里程碑完成**
+- [x] CLI 约束选项 (--require-type, --exclude-type, --max-steps)
+- [x] CLI 反向推理命令 (infer)
+- [x] Schema 扩展 (CostSchema, ReversibleSchema, ConstraintSchema)
+- [x] vibe-collab 升级到 0.4.2
+- [x] 项目生涯升级到 production 阶段
 
 ---
 *最后更新: 2026-01-22*

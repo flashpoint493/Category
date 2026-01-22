@@ -1,31 +1,35 @@
 # CatSkill 变更日志
 
-## [Unreleased]
+## [0.1.0] - 2026-01-22
 
-### Added
-- 项目初始化
-- 生成 CONTRIBUTING_AI.md 协作规则
-- 配置 vibe-collab 协作流程
-- 同步 PRD 信息到项目配置
-- 更新 project.yaml 添加技术栈配置 (Python/pytest)
-- 更新 CONTEXT.md 添加项目概述和里程碑规划
-- 更新 ROADMAP.md 添加完整里程碑规划 (M1-M6)
-- **DECISION-001**: 技术栈选型与架构设计（已确认）
-- 建立项目结构 (pyproject.toml)
+### M1 核心引擎 (已发布)
 - **core/category.py**: Object, Morphism, Category 范畴论抽象
 - **core/skill.py**: Skill, SkillChain 技能抽象
 - **engine/registry.py**: SkillRegistry 技能注册表
 - **engine/pathfinder.py**: PathFinder 路径发现（基于 networkx）
-- **cli/main.py**: Typer CLI 框架
-- **adapters/base.py**: SkillAdapter 适配器基类
-- 测试用例 (24 tests, 75% coverage)
-- **schema/models.py**: Pydantic 数据模型 (TypeSchema, SkillSchema, DomainSchema)
-- **schema/loader.py**: YAML/JSON 配置文件加载器
-- **CLI validate**: 配置文件验证命令
-- **CLI graph**: 技能图可视化 (text/mermaid/dot)
-- **CLI find-path**: 路径查找命令 (最短路径/所有路径)
+- **cli/main.py**: Typer CLI 框架 (validate, graph, find-path)
+- **schema/**: Pydantic 数据模型和 YAML 加载器
 - **examples/weather.yaml**: 天气查询示例配置
-- Schema 测试用例 (11 tests)
+- 测试: 35 passed, 62% coverage
+
+### M2 高阶能力 (已完成)
+- **core/constraint.py**: 约束系统 (TypeConstraint, SkillConstraint, CostConstraint, PreferenceConstraint)
+- **core/reversible.py**: 可逆技能 (ReversibleSkill, InputRequirement)
+- **engine/constraint_solver.py**: 约束求解器 (ConstraintSolver)
+- **engine/backward.py**: 反向推理器 (BackwardReasoner, ReversibleRegistry)
+- **CLI 扩展**: find-path 约束选项 (--require-type, --exclude-type, --max-steps)
+- **CLI 新增**: infer 命令 (反向推理)
+- **Schema 扩展**: CostSchema, ReversibleSchema, ConstraintSchema
+- 测试: 54 passed, 65% coverage
+
+### 工具链
+- **category-theory-advisor**: 范畴论评审 Skill
+- vibe-collab 升级到 0.4.2
+- 项目生涯: demo → production
+
+### 架构决策
+- **DECISION-001**: 技术栈选型（returns, networkx, typer, pydantic）
+- **DECISION-002**: M2 设计方案（经 category-theory-advisor 评审修正）
 
 ### Dependencies
 - returns>=0.22.0 (函数式编程)
