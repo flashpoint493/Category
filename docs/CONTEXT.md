@@ -36,10 +36,13 @@
 | **M5** | 工具链：CLI、可视化 |
 | **M6** | 文档与示例 |
 
-## 下一步 (M2)
-- [ ] 定义约束系统 (硬约束/软约束)
-- [ ] 实现多约束求解 (极限)
-- [ ] 实现双向推理 (伴随函子)
+## 下一步 (M2 进行中)
+- [x] 定义约束系统 (core/constraint.py)
+- [x] 实现约束求解器 (engine/constraint_solver.py)
+- [x] 实现可逆技能 (core/reversible.py)
+- [x] 实现反向推理器 (engine/backward.py)
+- [ ] CLI 集成约束求解命令
+- [ ] Schema 支持约束配置
 
 ## 待决策事项
 - [ ] 适配器接口设计
@@ -60,6 +63,13 @@
 - [x] 完善 CLI 命令 (validate, graph, find-path)
 - [x] 创建示例配置 (examples/weather.yaml)
 - [x] Schema 模块测试 (11 tests)
+- [x] **M1 里程碑验收 (v0.1.0)**
+- [x] DECISION-002: M2 设计方案 (经 category-theory-advisor 评审)
+- [x] 约束系统实现 (core/constraint.py)
+- [x] 约束求解器 (engine/constraint_solver.py)
+- [x] 可逆技能 (core/reversible.py)
+- [x] 反向推理器 (engine/backward.py)
+- [x] M2 测试用例 (19 tests, 总计 54 tests)
 
 ---
 *最后更新: 2026-01-22*

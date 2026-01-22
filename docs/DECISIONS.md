@@ -2,54 +2,49 @@
 
 ## 待确认决策
 
-### DECISION-002: M2 约束系统与双向推理设计 🟡
+### DECISION-002: M2 约束系统与双向推理设计 ✅
 - **等级**: A (架构决策)
 - **角色**: [ARCH]
-- **状态**: PROPOSED
-- **提出时间**: 2026-01-22
+- **状态**: CONFIRMED
+- **确认时间**: 2026-01-22
+- **评审**: category-theory-advisor Skill
 
-#### 背景
+#### 确认方案 (经范畴论评审修订)
 
-M2 需要实现两个核心能力：
-1. **多约束求解 (极限/Limit)** - 同时满足多个条件，找最优解
-2. **双向推理 (伴随函子/Adjunction)** - 从结果反推输入条件
-
-#### 方案设计
-
-**1. 约束系统模型**
+**1. 约束系统模型** (保持)
 
 ```python
 @dataclass
 class Constraint:
     """约束基类"""
     name: str
-    constraint_type: Literal["hard", "soft"]  # 硬约束必须满足，软约束尽量满足
-    weight: float = 1.0  # 软约束权重
+    constraint_type: Literal["hard", "soft"]
+    weight: float = 1.0
 
 @dataclass  
 class TypeConstraint(Constraint):
-    """类型约束 - 要求路径经过/避开特定类型"""
-    required_types: set[str]  # 必须经过的类型
-    excluded_types: set[str]  # 必须避开的类型
+    """类型约束"""
+    required_types: set[str]
+    excluded_types: set[str]
 
 @dataclass
 class SkillConstraint(Constraint):
-    """技能约束 - 要求使用/排除特定技能"""
+    """技能约束"""
     required_skills: set[str]
     excluded_skills: set[str]
 
 @dataclass
 class CostConstraint(Constraint):
-    """成本约束 - 路径总成本限制"""
+    """成本约束"""
     max_cost: float
-    cost_metric: str  # "steps", "time", "money", etc.
+    cost_metric: str
 ```
 
-**2. 极限求解器 (Limit Solver)**
+**2. 约束求解器** (重命名: LimitSolver → ConstraintSolver)
 
 ```python
-class LimitSolver:
-    """多约束求解器 - 实现范畴论中的极限概念"""
+class ConstraintSolver:
+    """多约束路径求解器"""
     
     def solve(
         self, 
@@ -57,114 +52,51 @@ class LimitSolver:
         target: Object,
         constraints: list[Constraint]
     ) -> Result[list[SkillChain], str]:
-        """
-        求解满足所有约束的路径
-        
-        极限 = 满足所有约束的"最优"对象
-        - 硬约束: 必须全部满足
-        - 软约束: 加权评分，选最优
-        """
+        """带约束的路径搜索 (非范畴论极限)"""
 ```
 
-**3. 伴随函子 (双向推理)**
+**3. 可逆技能** (简化: Adjunction → ReversibleSkill)
 
 ```python
 @dataclass
-class Adjunction:
-    """
-    伴随函子对 (F, G) 其中 F ⊣ G
-    
-    - F: 左伴随 (正向推理)
-    - G: 右伴随 (反向推理)
-    
-    满足自然同构: Hom(F(A), B) ≅ Hom(A, G(B))
-    """
-    forward: Skill      # F: A → B (正向执行)
-    backward: Skill     # G: B → A (反向推理)
-    confidence: float   # 反向推理置信度
+class ReversibleSkill:
+    """可逆技能对 - 支持正向执行和反向推理"""
+    forward: Skill       # 正向: A → B
+    backward: Skill      # 反向: B → A  
+    confidence: float    # 反向推理置信度 (0-1)
+```
 
+**4. 反向推理器** (保持)
+
+```python
 class BackwardReasoner:
-    """反向推理器"""
+    """反向推理器 - 从目标反推输入"""
     
     def infer_inputs(
         self,
         target: Object,
         target_constraints: dict[str, Any]
-    ) -> Result[list[InputRequirement], str]:
-        """
-        给定目标类型和约束，推断所需输入
-        
-        例: 要获得"北京明天的天气"，需要输入什么？
-        → 需要 Location(city="北京") + Time(date="明天")
-        """
+    ) -> Result[list[InputRequirement], str]
 ```
 
-**4. 技能扩展 - 添加双向信息**
+#### 命名修正说明
 
-```yaml
-# weather.yaml 扩展
-skills:
-  - name: get_weather
-    input: Location
-    output: Weather
-    # 新增: 双向关系
-    reversible: true
-    inverse_confidence: 0.8  # 反向推理置信度
-    # 新增: 成本信息
-    cost:
-      time: 1.0
-      api_calls: 1
-```
-
-#### 技术选型
-
-| 组件 | 方案 | 理由 |
-|-----|------|------|
-| 约束表达 | Pydantic 模型 | 与现有 Schema 一致 |
-| 求解算法 | 带权重的 BFS/Dijkstra | 简单高效，满足 1000 技能规模 |
-| 图结构 | networkx | 已集成，支持加权边 |
+| 原命名 | 修正后 | 理由 |
+|-------|-------|------|
+| `LimitSolver` | `ConstraintSolver` | 避免与范畴论极限概念混淆 |
+| `Adjunction` | `ReversibleSkill` | 不满足伴随公理，简化命名 |
 
 #### 新增模块
 
 ```
 catskill/
 ├── core/
-│   ├── constraint.py    # 约束定义 (NEW)
-│   └── adjunction.py    # 伴随函子 (NEW)
+│   ├── constraint.py      # 约束定义
+│   └── reversible.py      # 可逆技能
 ├── engine/
-│   ├── limit_solver.py  # 极限求解器 (NEW)
-│   └── backward.py      # 反向推理器 (NEW)
+│   ├── constraint_solver.py  # 约束求解器
+│   └── backward.py           # 反向推理器
 ```
-
-#### 接口示例
-
-```python
-# 约束求解
-solver = LimitSolver(registry)
-result = solver.solve(
-    source=location,
-    target=weather,
-    constraints=[
-        TypeConstraint(required_types={"Coordinates"}),  # 必须经过坐标
-        CostConstraint(max_cost=3, cost_metric="steps"),  # 最多3步
-    ]
-)
-
-# 反向推理  
-reasoner = BackwardReasoner(registry)
-requirements = reasoner.infer_inputs(
-    target=weather_type,
-    target_constraints={"city": "北京", "date": "明天"}
-)
-# → [InputRequirement(type=Location, fields={"city": "北京"}),
-#    InputRequirement(type=Time, fields={"date": "明天"})]
-```
-
-#### 请确认 (回复 Y/N/讨论点)
-
-1. 约束分类 (hard/soft) 是否合适？
-2. 伴随函子模型是否过于复杂，是否先简化为"可逆技能"？
-3. 成本模型是否需要更灵活？
 
 ---
 

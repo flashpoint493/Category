@@ -5,12 +5,31 @@ CatSkill Core - 范畴论核心抽象
 """
 
 from catskill.core.category import Category, Object, Morphism
-from catskill.core.skill import Skill, SkillType
+from catskill.core.skill import Skill, SkillChain
+from catskill.core.constraint import (
+    Constraint,
+    ConstraintContext,
+    ConstraintResult,
+    TypeConstraint,
+    SkillConstraint,
+    CostConstraint,
+    PreferenceConstraint,
+)
+from catskill.core.reversible import ReversibleSkill, InputRequirement
 
 __all__ = [
     "Category",
     "Object",
     "Morphism",
     "Skill",
-    "SkillType",
+    "SkillChain",
+    "Constraint",
+    "ConstraintContext",
+    "ConstraintResult",
+    "TypeConstraint",
+    "SkillConstraint",
+    "CostConstraint",
+    "PreferenceConstraint",
+    "ReversibleSkill",
+    "InputRequirement",
 ]
