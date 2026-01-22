@@ -33,13 +33,17 @@
 - [x] Pydantic Schema 加载
 - [x] YAML 配置支持
 
-### M2: 高阶能力 (当前)
+### M2: 高阶能力 (已完成)
 **目标**: 约束求解、双向推理
-- [ ] 定义约束系统 (硬约束/软约束)
-- [ ] 实现多约束求解 (极限)
-- [ ] 实现双向推理 (伴随函子)
+- [x] 定义约束系统 (硬约束/软约束) - TypeConstraint/SkillConstraint/CostConstraint/PreferenceConstraint
+- [x] 实现约束求解器 (ConstraintSolver) - 非范畴极限，实用约束过滤
+- [x] 实现可逆技能 (ReversibleSkill) - 简化的伴随函子
+- [x] 实现反向推理器 (BackwardReasoner)
+- [x] CLI 约束选项 (--require-type, --exclude-type, --max-steps)
+- [x] CLI 反向推理 (infer 命令)
+- [x] Schema 约束配置支持
 
-### M3: 验证能力
+### M3: 验证能力 (当前)
 **目标**: 一致性检查、信息补全
 - [ ] 实现路径等价验证 (自然变换)
 - [ ] 实现不完整信息推理
